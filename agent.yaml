@@ -1,0 +1,24 @@
+spec_version: "0.1.0"
+name: security-agent
+version: 1.0.0
+
+description: |
+  AI security code reviewer. Given a public or private GitHub repository,
+  performs a static-analysis-style audit (OWASP, CWE, dangerous APIs,
+  secrets, dependency risks, IaC misconfig) and writes a markdown report
+  to SECURITY_REVIEW.md.
+
+model:
+  preferred: claude-sonnet-4-5-20250929
+  fallback:
+    - claude-haiku-4-5-20251001
+  constraints:
+    temperature: 0.2
+    max_tokens: 8192
+
+skills:
+  - security-review
+
+runtime:
+  max_turns: 50
+  timeout: 600
